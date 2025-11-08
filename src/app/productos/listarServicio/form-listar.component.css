@@ -1,0 +1,66 @@
+/* ===== Tabla de servicios ===== */
+.form-listar {
+  font-family: 'Poppins', sans-serif;
+}
+
+.form-listar h2 {
+  color: #0a2a5e;
+}
+
+/* Botón principal */
+.form-listar .btn-warning {
+  background-color: #ffc107;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.form-listar .btn-warning:hover {
+  background-color: #ffb300;
+  transform: translateY(-2px);
+}
+
+/* Tarjeta contenedora */
+.form-listar .card {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Tabla */
+.table {
+  margin-bottom: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table thead {
+  background-color: #0a2a5e;
+  color: white;
+}
+
+.table tbody tr:hover {
+  background-color: #f8f9fa;
+  transition: background 0.3s ease;
+}
+
+/* Badges */
+.badge {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Botones de acción */
+.btn-outline-primary, .btn-outline-danger {
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-outline-primary:hover {
+  background-color: #0a2a5e;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.btn-outline-danger:hover {
+  background-color: #dc3545;
+  color: #fff;
+  transform: scale(1.05);
+}

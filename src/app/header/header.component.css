@@ -1,0 +1,80 @@
+/* ====== HEADER BARBERSHOP ====== */
+.header {
+  width: 100%;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(180deg, #212529, #111);
+  color: #f8f9fa;
+  border-bottom: 3px solid #ffc107; /* línea dorada tipo barbería */
+}
+
+/* 🔹 Parte superior: logo y botón */
+.header-top {
+  background: linear-gradient(90deg, #111, #222);
+  color: #fff;
+}
+
+.logo {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+}
+
+.store-name {
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 0.5px;
+  color: #ffc107;
+}
+
+/* 🔹 Botón de inicio de sesión */
+.btn-outline-light {
+  border-color: #ffc107;
+  color: #ffc107;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+
+.btn-outline-light:hover {
+  background-color: #ffc107;
+  color: #111;
+}
+
+/* 🔹 Navbar principal */
+.navbar {
+  background: #584d0a;
+}
+
+.navbar-nav .nav-link {
+  color: #f8f9fa !important;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #ffc107 !important;
+  transform: translateY(-1px);
+}
+
+/* 🔹 Iconos */
+.navbar-nav .bi {
+  font-size: 1.1rem;
+}
+
+/* 🔹 Botón hamburguesa */
+.navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* 🔹 Sombra inferior sutil */
+.header {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}

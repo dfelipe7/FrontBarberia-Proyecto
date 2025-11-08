@@ -1,0 +1,21 @@
+/* ====== Estructura general ====== */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* El contenedor principal ocupa toda la pantalla */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* El contenido principal crece para empujar el footer */
+.app-main {
+  flex: 1;
+  padding-top: 1rem;   /* separa el contenido del header */
+  padding-bottom: 1rem; /* separa el contenido del footer */
+  background-color: #f8f9fa; /* color de fondo gris claro opcional */
+}

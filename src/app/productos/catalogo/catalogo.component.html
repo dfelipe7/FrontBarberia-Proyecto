@@ -1,0 +1,67 @@
+<div class="container-fluid catalogo-container py-5 bg-light">
+  <div class="row">
+
+    <!-- Sidebar de categorías -->
+    <aside class="col-12 col-sm-2 col-md-4 mb-4">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white text-center fw-semibold">
+          <i class="bi bi-list-ul me-2"></i> Categorías
+        </div>
+        <ul class="list-group list-group-flush lista-categorias">
+          <li
+            *ngFor="let cat of categorias"
+            (click)="seleccionarCategoria(cat)"
+            [class.active]="cat.id === categoriaSeleccionada?.id"
+            class="list-group-item list-group-item-action"
+          >
+            <i class="bi bi-scissors me-2 text-warning"></i> {{ cat.nombre }}
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Sección de servicios -->
+    <main class="col-12 col-sm-10 col-md-8">
+      <h2 *ngIf="categoriaSeleccionada" class="mb-4 fw-bold text-dark border-bottom pb-2">
+        <i class="bi bi-star-fill text-warning me-2"></i>
+        Servicios de {{ categoriaSeleccionada.nombre }}
+      </h2>
+
+      <!-- Productos / Servicios -->
+      <div class="row g-4">
+        <!-- 
+          Productos por fila:
+          - 3 en ≥576px (col-sm-4)
+          - 4 en ≥768px (col-md-3)
+          - 6 en ≥992px (col-lg-2)
+        -->
+        <div class="col-12 col-sm-4 col-md-3 col-lg-2" *ngFor="let servicio of serviciosFiltrados">
+          <div class="card shadow-sm hover-scale h-100">
+            <img [src]="getImagenUrl(servicio)" alt="{{ servicio.nombre }}" class="card-img-top rounded-top" />
+            <div class="card-body text-center">
+              <h5 class="card-title fw-semibold text-dark">{{ servicio.nombre }}</h5>
+              <!--<p class="card-text text-muted small">{{ servicio.descripcion }}</p>-->
+              <div class="info-servicio mt-3">
+                <div class="item">
+                  <i class="bi bi-cash-coin me-1 text-success"></i>
+                  <span class="fw-bold text-dark">${{ servicio.precio | number:'1.0-0' }}</span>
+                </div>
+                <div class="item">
+                  <i class="bi bi-clock me-1 text-primary"></i>
+                  <span class="fw-semibold text-dark">{{ servicio.tiempoDuracion }} min</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer bg-dark text-center">
+              <button class="btn btn-outline-warning btn-sm">
+                <i class="bi bi-cart-plus"></i> Reservar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+</div>

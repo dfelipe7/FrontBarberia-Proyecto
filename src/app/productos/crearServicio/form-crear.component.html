@@ -1,0 +1,183 @@
+<div class="container mt-5 form-crear shadow p-4 rounded-3 bg-white">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-dark mb-0">
+      <i class="bi bi-scissors text-warning me-2"></i> {{ titulo }}
+    </h2>
+  </div>
+
+  <form (ngSubmit)="crearServicio()" #formServicio="ngForm" novalidate>
+
+    <!-- Nombre -->
+    <div class="mb-3">
+      <label for="nombre" class="form-label fw-semibold">Nombre del servicio</label>
+      <input
+        type="text"
+        id="nombre"
+        class="form-control shadow-sm"
+        placeholder="Ej: Corte clásico"
+        [(ngModel)]="servicio.nombre"
+        name="nombre"
+        required
+        minlength="3"
+        #nombre="ngModel"
+      >
+      <div *ngIf="nombre.invalid && nombre.touched" class="text-danger small mt-1">
+        <i class="bi bi-exclamation-circle"></i>
+        <span *ngIf="nombre.errors?.['required']">El nombre es obligatorio.</span>
+        <span *ngIf="nombre.errors?.['minlength']">Debe tener al menos 3 caracteres.</span>
+      </div>
+    </div>
+
+    <!-- Descripción -->
+    <div class="mb-3">
+      <label for="descripcion" class="form-label fw-semibold">Descripción</label>
+      <textarea
+        id="descripcion"
+        class="form-control shadow-sm"
+        rows="3"
+        placeholder="Describe brevemente el servicio"
+        [(ngModel)]="servicio.descripcion"
+        name="descripcion"
+        required
+        minlength="10"
+        #descripcion="ngModel"
+      ></textarea>
+      <div *ngIf="descripcion.invalid && descripcion.touched" class="text-danger small mt-1">
+        <i class="bi bi-exclamation-circle"></i>
+        <span *ngIf="descripcion.errors?.['required']">La descripción es obligatoria.</span>
+        <span *ngIf="descripcion.errors?.['minlength']">Debe tener al menos 10 caracteres.</span>
+      </div>
+    </div>
+
+    <!-- Categoría -->
+    <div class="mb-3">
+      <label for="categoria" class="form-label fw-semibold">Tipo de servicio</label>
+      <select
+        id="categoria"
+        class="form-select shadow-sm"
+        [(ngModel)]="servicio.objCategoria"
+        name="categoria"
+        required
+        #categoria="ngModel"
+      >
+        <option [ngValue]="null">Seleccione una categoría</option>
+        <option *ngFor="let cat of categorias" [ngValue]="cat">{{ cat.nombre }}</option>
+      </select>
+      <div *ngIf="categoria.invalid && categoria.touched" class="text-danger small mt-1">
+        <i class="bi bi-exclamation-circle"></i> Selecciona una categoría.
+      </div>
+    </div>
+
+    <!-- Estado -->
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Estado</label>
+      <div class="d-flex gap-3">
+        <div class="form-check">
+          <input
+            class="form-check-input"
+            type="radio"
+            id="disponible"
+            name="estado"
+            [checked]="servicio.disponible === true"
+            (change)="servicio.disponible = true"
+            required
+          >
+          <label class="form-check-label" for="disponible">Disponible</label>
+        </div>
+        <div class="form-check">
+          <input
+            class="form-check-input"
+            type="radio"
+            id="noDisponible"
+            name="estado"
+            [checked]="servicio.disponible === false"
+            (change)="servicio.disponible = false"
+          >
+          <label class="form-check-label" for="noDisponible">No disponible</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Precio -->
+    <div class="mb-3">
+      <label for="precio" class="form-label fw-semibold">Precio</label>
+      <input
+        type="number"
+        id="precio"
+        class="form-control shadow-sm"
+        placeholder="Ej: 30000"
+        [(ngModel)]="servicio.precio"
+        name="precio"
+        required
+        min="1000"
+        #precio="ngModel"
+      >
+      <div *ngIf="precio.invalid && precio.touched" class="text-danger small mt-1">
+        <i class="bi bi-exclamation-circle"></i>
+        <span *ngIf="precio.errors?.['required']">El precio es obligatorio.</span>
+        <span *ngIf="precio.errors?.['min']">Debe ser mayor o igual a 1.000.</span>
+      </div>
+    </div>
+
+    <!-- Duración -->
+    <div class="mb-3">
+      <label for="duracion" class="form-label fw-semibold">Duración (minutos)</label>
+      <input
+        type="number"
+        id="duracion"
+        class="form-control shadow-sm"
+        placeholder="Ej: 45"
+        [(ngModel)]="servicio.tiempoDuracion"
+        name="tiempoDuracion"
+        required
+        min="10"
+        #duracion="ngModel"
+      >
+      <div *ngIf="duracion.invalid && duracion.touched" class="text-danger small mt-1">
+        <i class="bi bi-exclamation-circle"></i>
+        <span *ngIf="duracion.errors?.['required']">La duración es obligatoria.</span>
+        <span *ngIf="duracion.errors?.['min']">Debe ser al menos de 10 minutos.</span>
+      </div>
+    </div>
+
+    <!-- Barberos -->
+    <div class="mb-3">
+      <label for="barberos" class="form-label fw-semibold">Barberos asignados</label>
+      <select
+        id="barberos"
+        class="form-select shadow-sm"
+        [(ngModel)]="servicio.barberosAsignados"
+        name="barberos"
+        multiple
+      >
+        <option *ngFor="let barbero of barberosDisponibles" [value]="barbero">{{ barbero }}</option>
+      </select>
+      <small class="text-muted">Mantén presionado Ctrl para seleccionar varios</small>
+    </div>
+
+    <!-- Imagen -->
+    <div class="mb-4">
+      <label for="imagen" class="form-label fw-semibold">Imagen del servicio</label>
+      <input
+        type="file"
+        id="imagen"
+        class="form-control shadow-sm"
+        accept="image/*"
+        (change)="servicio.imagenSubida = $any($event.target).files[0]"
+        required
+        
+      >
+    </div>
+
+    <!-- Botones -->
+    <div class="d-flex justify-content-end gap-3">
+      <a class="btn btn-outline-secondary" routerLink="/productos/listarServicio">
+        <i class="bi bi-arrow-left"></i> Cancelar
+      </a>
+
+      <button type="submit" class="btn btn-primary" [disabled]="formServicio.invalid">
+        <i class="bi bi-check-lg"></i> Registrar
+      </button>
+    </div>
+  </form>
+</div>

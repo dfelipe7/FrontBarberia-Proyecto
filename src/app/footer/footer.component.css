@@ -1,0 +1,70 @@
+/* ===== Footer BarberShopApp ===== */
+.footer {
+  width: 100vw;
+  background: linear-gradient(180deg, #212529, #111);
+  color: #f8f9fa;
+  font-family: 'Poppins', sans-serif;
+  border-top: 3px solid #ffc107;
+  overflow-x: hidden;
+}
+
+.footer-title {
+  color: #ffc107;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.5px;
+}
+
+.footer-desc {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #ddd;
+}
+
+.footer-link {
+  color: #f8f9fa;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #ffc107;
+}
+
+.footer-contact li {
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+}
+
+/*  Redes sociales */
+.footer-socials {
+  display: flex;
+  align-items: center;
+}
+
+.footer-socials a {
+  font-size: 1.6rem;
+  color: #f8f9fa;
+  transition: all 0.3s ease;
+}
+
+.footer-socials a:hover {
+  color: #ffc107;
+  transform: scale(1.2);
+}
+
+/*  Línea divisoria */
+.footer-divider {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/*  Responsividad */
+@media (max-width: 768px) {
+  .footer .col-12 {
+    text-align: center;
+  }
+  .footer-socials {
+    justify-content: center;
+  }
+}

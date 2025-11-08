@@ -1,0 +1,44 @@
+/* ===== Crear Servicio ===== */
+.form-crear {
+  font-family: 'Poppins', sans-serif;
+  border: 1px solid #e0e0e0;
+}
+
+.form-crear h2 {
+  color: #0a2a5e;
+}
+
+.form-label {
+  color: #333;
+}
+
+/* Inputs y selects */
+.form-control,
+.form-select {
+  border-radius: 8px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #ffc107;
+  box-shadow: 0 0 0 0.15rem rgba(255, 193, 7, 0.25);
+}
+
+/* Botones */
+.btn-warning {
+  background-color: #ffc107;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-warning:hover {
+  background-color: #ffb300;
+  transform: translateY(-2px);
+}
+
+.btn-outline-secondary:hover {
+  background-color: #6c757d;
+  color: #fff;
+  transform: translateY(-2px);
+}

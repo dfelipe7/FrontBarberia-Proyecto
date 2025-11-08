@@ -1,0 +1,71 @@
+<div class="container mt-5 form-listar">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-dark mb-0">
+      <i class="bi bi-scissors text-warning me-2"></i> Servicios ofrecidos
+    </h2>
+    <button class="btn btn-warning text-dark fw-semibold shadow-sm" routerLink="/productos/crearServicio">
+      <i class="bi bi-plus-lg me-1"></i> Nuevo Servicio
+    </button>
+  </div>
+
+  <div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle text-center mb-0" *ngIf="servicios.length > 0">
+          <thead class="table-dark text-uppercase small">
+            <tr>
+              <th>Nombre</th>
+              <th>Estado</th>
+              <th>Categoría</th>
+              <th>Barberos asignados</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          
+          <tbody>
+            <tr *ngFor="let servicio of servicios">
+              <td class="fw-semibold text-dark">{{ servicio.nombre }}</td>
+
+              <td>
+                <span
+                  class="badge px-3 py-2 rounded-pill"
+                  [ngClass]="servicio.disponible ? 'bg-success' : 'bg-secondary'"
+                >
+                  {{ servicio.disponible ? 'Disponible' : 'No disponible' }}
+                </span>
+              </td>
+
+              <td>{{ servicio.objCategoria?.nombre || '-' }}</td>
+
+              <td class="text-muted">{{ servicio.barberosAsignados?.join(', ') || 'Sin asignar' }}</td>
+
+              <td>
+                <div class="d-flex justify-content-center gap-2">
+                  <button
+                    class="btn btn-sm btn-outline-primary"
+                    title="Editar servicio"
+                    (click)="editarServicio(servicio.id)"
+                  >
+                    <i class="bi bi-pencil"></i>
+                  </button>
+                  <button
+                    class="btn btn-sm btn-outline-danger"
+                    title="Eliminar servicio"
+                    (click)="eliminarServicio(servicio.id)"
+                  >
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- MENSAJE SI NO HAY SERVICIOS -->
+        <div *ngIf="servicios?.length == 0" class="alert alert-info text-center m-3">
+          No hay registros en la base de datos
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

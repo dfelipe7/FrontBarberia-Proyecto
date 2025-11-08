@@ -1,0 +1,133 @@
+<div class="card bg-dark text-white">
+  <div class="card-header">{{ titulo }}</div>
+  <div class="card-body">
+
+    <form #formActualizar="ngForm" novalidate>
+
+      <!-- Nombre -->
+      <div class="form-group row mb-3">
+        <label class="col-form-label col-sm-2">Nombre</label>
+        <div class="col-sm-6">
+          <input type="text" class="form-control" [(ngModel)]="servicio.nombre" name="nombre" required minlength="3" #nombre="ngModel">
+          <div *ngIf="nombre.invalid && nombre.touched" class="text-danger small mt-1">
+            <span *ngIf="nombre.errors?.['required']">El nombre es obligatorio.</span>
+            <span *ngIf="nombre.errors?.['minlength']">Debe tener al menos 3 caracteres.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Descripción -->
+      <div class="form-group row mb-3">
+        <label class="col-form-label col-sm-2">Descripción</label>
+        <div class="col-sm-6">
+          <textarea class="form-control" [(ngModel)]="servicio.descripcion" name="descripcion" required minlength="10" #descripcion="ngModel"></textarea>
+          <div *ngIf="descripcion.invalid && descripcion.touched" class="text-danger small mt-1">
+            <span *ngIf="descripcion.errors?.['required']">La descripción es obligatoria.</span>
+            <span *ngIf="descripcion.errors?.['minlength']">Debe tener al menos 10 caracteres.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Precio -->
+      <div class="form-group row mb-3">
+        <label class="col-form-label col-sm-2">Precio</label>
+        <div class="col-sm-6">
+          <input type="number" class="form-control" [(ngModel)]="servicio.precio" name="precio" required min="1000" #precio="ngModel">
+          <div *ngIf="precio.invalid && precio.touched" class="text-danger small mt-1">
+            <span *ngIf="precio.errors?.['required']">El precio es obligatorio.</span>
+            <span *ngIf="precio.errors?.['min']">Debe ser mayor o igual a 1.000.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Duración -->
+      <div class="form-group row mb-3">
+        <label class="col-form-label col-sm-2">Duración (min)</label>
+        <div class="col-sm-6">
+          <input type="number" class="form-control" [(ngModel)]="servicio.tiempoDuracion" name="tiempoDuracion" required min="10" #duracion="ngModel">
+          <div *ngIf="duracion.invalid && duracion.touched" class="text-danger small mt-1">
+            <span *ngIf="duracion.errors?.['required']">La duración es obligatoria.</span>
+            <span *ngIf="duracion.errors?.['min']">Debe ser al menos de 10 minutos.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Disponible -->
+      <div class="form-group row mb-3">
+        <label class="col-form-label col-sm-2">Disponible</label>
+        <div class="col-sm-6">
+          <select class="form-control" [(ngModel)]="servicio.disponible" name="disponible" required #disponible="ngModel">
+            <option [ngValue]="true">Sí</option>
+            <option [ngValue]="false">No</option>
+          </select>
+          <div *ngIf="disponible.invalid && disponible.touched" class="text-danger small mt-1">
+            Debes seleccionar un estado.
+          </div>
+        </div>
+      </div>
+
+      <!-- Categoría -->
+      <div class="form-group row mb-3">
+        <label class="col-form-label col-sm-2">Categoría</label>
+        <div class="col-sm-6">
+          <select class="form-control" [(ngModel)]="servicio.objCategoria" name="categoria" required #categoria="ngModel">
+            <option [ngValue]="null" disabled>Seleccione una categoría</option>
+            <option *ngFor="let categoria of categorias" [ngValue]="categoria">{{ categoria.nombre }}</option>
+          </select>
+          <div *ngIf="categoria.invalid && categoria.touched" class="text-danger small mt-1">
+            Selecciona una categoría.
+          </div>
+        </div>
+      </div>
+
+      <!-- Barberos asignados -->
+      <div class="form-group row mb-3">
+        <label class="col-form-label col-sm-2">Barberos</label>
+        <div class="col-sm-6">
+          <div *ngFor="let barbero of barberosDisponibles">
+            <input
+              type="checkbox"
+              [checked]="servicio.barberosAsignados.includes(barbero)"
+              (change)="toggleBarbero(barbero, $event)">
+            {{ barbero }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Imagen actual / preview -->
+      <div class="form-group row mb-3" *ngIf="previewImage">
+        <label class="col-form-label col-sm-2">Imagen seleccionada</label>
+        <div class="col-sm-6">
+          <img [src]="previewImage" class="rounded" width="160">
+        </div>
+      </div>
+
+      <!-- Nueva imagen -->
+      <div class="form-group row mb-3">
+        <label class="col-form-label col-sm-2">Nueva imagen</label>
+        <div class="col-sm-6">
+          <input type="file" class="form-control" (change)="onFileSelected($event)">
+        </div>
+      </div>
+
+      <!-- Botón -->
+  <!-- Botones -->
+<div class="form-group row mt-3">
+  <div class="col-sm-6 d-flex gap-2">
+    <button type="button" class="btn btn-secondary" routerLink="/productos/listarServicio">
+      Cancelar
+    </button>
+
+    <button type="button" class="btn btn-primary" [disabled]="formActualizar.invalid" (click)="actualizarServicio()">
+      Actualizar
+    </button>
+  </div>
+</div>
+
+      
+
+    </form>
+    
+
+  </div>
+</div>
